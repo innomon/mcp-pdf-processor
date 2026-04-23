@@ -27,7 +27,7 @@ func (r *Registry) Register(name string, op operations.Operation) {
 
 // Run parses the command line arguments and executes the corresponding operation.
 func (r *Registry) Run() {
-	flag.Usage = func() {
+	usage := func() {
 		fmt.Fprintf(os.Stderr, "Usage: %s <command> [args]\n\n", os.Args[0])
 		fmt.Fprintf(os.Stderr, "Available commands:\n")
 		
@@ -42,6 +42,7 @@ func (r *Registry) Run() {
 		}
 		fmt.Fprintf(os.Stderr, "\nUse %s <command> -h for help on a specific command.\n", os.Args[0])
 	}
+	flag.Usage = usage
 
 	if len(os.Args) < 2 {
 		flag.Usage()
@@ -49,6 +50,11 @@ func (r *Registry) Run() {
 	}
 
 	cmdName := os.Args[1]
+	if cmdName == "help" || cmdName == "-h" || cmdName == "--help" {
+		flag.Usage()
+		os.Exit(0)
+	}
+
 	op, ok := r.commands[cmdName]
 	if !ok {
 		fmt.Fprintf(os.Stderr, "Unknown command: %s\n", cmdName)
