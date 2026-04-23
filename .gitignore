@@ -1,0 +1,31 @@
+# Binaries
+mcp-pdf-processor
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go
+vendor/
+go.work
+go.work.sum
+
+# Temporary files
+*.log
+tmp_form.json
+*.pdf
+*.json
+!pdf-schema.json
+!config.json
+!*sample.json
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
