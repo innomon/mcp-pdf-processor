@@ -29,6 +29,41 @@ func main() {
 		&operations.PropertiesOperation{},
 		&operations.OptimizeOperation{},
 		&operations.WatermarkOperation{},
+		&operations.StampOperation{},
+		
+		// Security
+		&operations.EncryptOperation{},
+		&operations.DecryptOperation{},
+		&operations.ChangeUpwOperation{},
+		&operations.ChangeOpwOperation{},
+		&operations.PermissionsOperation{},
+		
+		// Metadata
+		&operations.AnnotationsOperation{},
+		&operations.AttachmentsOperation{},
+		&operations.PortfolioOperation{},
+		&operations.BookmarksOperation{},
+		&operations.KeywordsOperation{},
+		
+		// Layout
+		&operations.GridOperation{},
+		&operations.BookletOperation{},
+		&operations.NupOperation{},
+		&operations.NdownOperation{},
+		&operations.CutOperation{},
+		&operations.PosterOperation{},
+		
+		// Assets & Interactive
+		&operations.ImagesOperation{},
+		&operations.FontsOperation{},
+		&operations.ImportOperation{},
+		&operations.FormOperation{},
+		&operations.SignaturesOperation{},
+		&operations.CertificatesOperation{},
+		&operations.ViewerprefOperation{},
+		&operations.PagelayoutOperation{},
+		&operations.PagemodeOperation{},
+		&operations.BoxesOperation{},
 	}
 
 	// Register core operations
@@ -53,10 +88,7 @@ func main() {
 			if err != nil {
 				return err
 			}
-			// In a real ADK app, you'd start a runner or server here.
-			// For this wrapper, we just list the tools for now or start a basic playground if available.
 			log.Printf("ADK Toolkit ready with %d tools", len(tk.Tools()))
-			// ADK doesn't have a simple ServeStdio like MCP, it's usually integrated into an agent.
 			return nil
 		},
 	})

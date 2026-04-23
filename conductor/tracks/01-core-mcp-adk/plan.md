@@ -36,12 +36,12 @@ Implement `mcp-pdf-processor` including the custom CLI, MCP server, ADK toolkit,
 - [x] Integrate Phase 2 commands into the CLI registry and test via `go run main.go [command]`.
 
 ### Phase 3: Advanced PDF Operations (Batch 2)
-- [ ] Implement security operations (`encrypt`, `decrypt`, `change user password`, `change owner password`, `permissions`).
+- [x] Implement security operations (`encrypt`, `decrypt`, `change user password`, `change owner password`, `permissions`).
 - [x] Implement stamping & watermarking (`stamp`, `watermark`).
-- [ ] Implement metadata & annotations (`annotations`, `attachments`, `portfolio`, `bookmarks`, `keywords`).
-- [ ] Implement creation layout commands (`grid`, `booklet`, `nup`, `ndown`, `cut`, `poster`).
-- [ ] Implement asset management (`images`, `fonts`, `import`).
-- [ ] Implement interactive objects (`form`, `signatures`, `certificates`, `viewerpref`, `pagelayout`, `pagemode`, `boxes`).
+- [x] Implement metadata & annotations (`annotations`, `attachments`, `portfolio`, `bookmarks`, `keywords`).
+- [x] Implement creation layout commands (`grid`, `booklet`, `nup`, `ndown`, `cut`, `poster`).
+- [x] Implement asset management (`images`, `fonts`, `import`).
+- [x] Implement interactive objects (`form`, `signatures`, `certificates`, `viewerpref`, `pagelayout`, `pagemode`, `boxes`).
 
 ### Phase 4: JSON & Schema Operations
 - [x] Implement `schema` command/operation: Returns the synthesized `pdfcpu` JSON schema provided in the spec.

@@ -32,7 +32,7 @@ func (o *WatermarkOperation) Run(args []string) error {
 		pageSelection = []string{*pages}
 	}
 
-	if err := api.AddTextWatermarksFile(inFile, *outFile, pageSelection, true, *text, *desc, conf); err != nil {
+	if err := api.AddTextWatermarksFile(inFile, *outFile, pageSelection, false, *text, *desc, conf); err != nil {
 		return err
 	}
 
