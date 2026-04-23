@@ -60,12 +60,28 @@ To use this as an MCP server (e.g., in Claude Desktop or Gemini CLI), point your
 }
 ```
 
-### ADK Usage
-The project includes an ADK toolkit implementation in `internal/adk`. You can start the ADK integration using:
+### ADK & Agentic Usage
+The project leverages the [Agentic](https://github.com/innomon/agentic) framework to provide a sophisticated agent hierarchy and interactive interfaces for PDF processing.
+
+The `serve-adk` command supports dynamic configuration via a `config.yaml` file and provides multiple launch modes.
 
 ```bash
-./mcp-pdf-processor serve-adk
+# Start the ADK server with a specific configuration
+./mcp-pdf-processor serve-adk config.yaml
+
+# Start in interactive console mode
+./mcp-pdf-processor serve-adk -console config.yaml
+
+# Enable the Web UI and API server
+./mcp-pdf-processor serve-adk -webui -api config.yaml
 ```
+
+**Key Agentic Features:**
+- **Tool Mapping**: All PDF operations (merge, split, info, etc.) are automatically registered as `builtin` tools for your agents.
+- **Agent Hierarchy**: Define complex agent behaviors and sub-agent relationships in `config.yaml`.
+- **Interactive Interfaces**: Built-in support for Web UI, A2A (Agent-to-Agent), and Console launchers.
+
+See [example-agentic-config.yaml](./example-agentic-config.yaml) for a starting point.
 
 ## Architecture
 

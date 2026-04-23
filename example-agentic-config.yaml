@@ -1,0 +1,52 @@
+# Example Agentic Configuration for mcp-pdf-processor
+# Usage: ./mcp-pdf-processor serve-adk -console example-agentic-config.yaml
+
+root_agent: pdf_processor
+
+models:
+  gemini-flash:
+    provider: gemini
+    model_id: gemini-1.5-flash
+    default: true
+
+tools:
+  info:
+    type: builtin
+    description: "Get information about a PDF file."
+    parameters:
+      args:
+        type: "string"
+        description: "The path to the PDF file."
+        required: true
+  merge:
+    type: builtin
+    description: "Merge multiple PDF files into one."
+    parameters:
+      args:
+        type: "string"
+        description: "The output path followed by input paths (e.g., 'out.pdf in1.pdf in2.pdf')."
+        required: true
+  split:
+    type: builtin
+    description: "Split a PDF file into single pages."
+    parameters:
+      args:
+        type: "string"
+        description: "The input path and output directory (e.g., 'in.pdf out_dir')."
+        required: true
+
+agents:
+  pdf_processor:
+    description: "An agent capable of processing and manipulating PDF files."
+    model: gemini-flash
+    tools:
+      - "info"
+      - "merge"
+      - "split"
+    instruction: |
+      You are a PDF processing assistant. Use the provided tools to merge, split, 
+      or get information about PDF files.
+
+# Enable WebUI and Console
+webui: true
+console: true

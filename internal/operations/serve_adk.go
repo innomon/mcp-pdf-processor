@@ -6,12 +6,12 @@ import (
 
 type ServeAdkOperation struct {
 	Ops []Operation
-	ServeFunc func([]Operation) error
+	ServeFunc func([]string, []Operation) error
 }
 
 func (o *ServeAdkOperation) Run(args []string) error {
 	fmt.Println("Starting ADK server...")
-	return o.ServeFunc(o.Ops)
+	return o.ServeFunc(args, o.Ops)
 }
 
 func (o *ServeAdkOperation) Description() string {
